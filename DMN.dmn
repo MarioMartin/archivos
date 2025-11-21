@@ -1,0 +1,284 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<definitions xmlns="https://www.omg.org/spec/DMN/20191111/MODEL/" xmlns:dmndi="https://www.omg.org/spec/DMN/20191111/DMNDI/" xmlns:dc="http://www.omg.org/spec/DMN/20180521/DC/" xmlns:modeler="http://camunda.org/schema/modeler/1.0" xmlns:camunda="http://camunda.org/schema/1.0/dmn" xmlns:di="http://www.omg.org/spec/DMN/20180521/DI/" xmlns:biodi="http://bpmn.io/schema/dmn/biodi/2.0" id="Definitions_1qqneva" name="DRD" namespace="http://camunda.org/schema/1.0/dmn" exporter="Camunda Modeler" exporterVersion="5.29.0" modeler:executionPlatform="Camunda Platform" modeler:executionPlatformVersion="7.22.0">
+  <inputData id="InputData_0ka95h1" name="Tipo cuenta origen&#10;(accountType)" />
+  <inputData id="InputData_0yq3wfr" name="IP origen &#10;(ipAddress)" />
+  <inputData id="InputData_1jsebd2" name="Numero cta (accountNumber)" />
+  <inputData id="InputData_0pe81lb" name="Rut origen&#10;(partyKey)" />
+  <inputData id="InputData_12bqy3o" name="Monto&#10;(originalAmount)" />
+  <inputData id="InputData_1vo3ksw" name="Moneda monto&#10;(originalCurrencyCd)" />
+  <inputData id="InputData_13g9gxq" name="Nombre bco origen (partyBankName)" />
+  <inputData id="InputData_0nv9446" name="Canal&#10;(channel)" />
+  <inputData id="InputData_1ym89yk" name="Codigo bco origen&#10;(partyBankCode)" />
+  <inputData id="InputData_0mrvtlt" name="Tipo Cliente origen (clientType)" />
+  <inputData id="InputData_1yp1juo" name="Sum monto bco dia&#10;(bankAccumulatedAmount)" />
+  <inputData id="InputData_0qm7qua" name="Suma Monto dia&#10;(accumulatedAmount" />
+  <inputData id="InputData_0r4vjfh" name="Sum monto delay&#10;(delayAmount)" />
+  <inputData id="InputData_1axmdf4" name="Rut destino&#10;(payeePartyKey)" />
+  <inputData id="InputData_04gndjx" name=" Cuenta destino&#10;(payeeDataAccountNumber)" />
+  <inputData id="InputData_1j2r8z7" name="Tipo cuenta destino&#10;(accountType)" />
+  <inputData id="InputData_0bv9aiv" name="Cod banco destino&#10;(routingNumber)" />
+  <inputData id="InputData_1ohpljn" name="Nombre bco destino&#10;(payeeBankName)" />
+  <inputData id="InputData_0scqorr" name="Nombre destino&#10;(payeeName)" />
+  <inputData id="InputData_0a2111i" name="Id tipo cuenta&#10;(codeAccountType)" />
+  <decision id="DMN-PN-FTO-BETA" name="DMN PN FTO">
+    <informationRequirement id="InformationRequirement_1mtbro6">
+      <requiredInput href="#InputData_0bv9aiv" />
+    </informationRequirement>
+    <informationRequirement id="InformationRequirement_0j8wp5y">
+      <requiredInput href="#InputData_1ohpljn" />
+    </informationRequirement>
+    <informationRequirement id="InformationRequirement_18sfmja">
+      <requiredInput href="#InputData_0scqorr" />
+    </informationRequirement>
+    <informationRequirement id="InformationRequirement_147673c">
+      <requiredInput href="#InputData_0a2111i" />
+    </informationRequirement>
+    <informationRequirement id="InformationRequirement_1cmq493">
+      <requiredInput href="#InputData_1j2r8z7" />
+    </informationRequirement>
+    <informationRequirement id="InformationRequirement_1wy2y0f">
+      <requiredInput href="#InputData_04gndjx" />
+    </informationRequirement>
+    <informationRequirement id="InformationRequirement_0zbewgc">
+      <requiredInput href="#InputData_1axmdf4" />
+    </informationRequirement>
+    <informationRequirement id="InformationRequirement_0wwio4k">
+      <requiredInput href="#InputData_0r4vjfh" />
+    </informationRequirement>
+    <informationRequirement id="InformationRequirement_0g06c0g">
+      <requiredInput href="#InputData_1yp1juo" />
+    </informationRequirement>
+    <informationRequirement id="InformationRequirement_0l4amav">
+      <requiredInput href="#InputData_0qm7qua" />
+    </informationRequirement>
+    <informationRequirement id="InformationRequirement_00f37fr">
+      <requiredInput href="#InputData_0mrvtlt" />
+    </informationRequirement>
+    <informationRequirement id="InformationRequirement_14vksrx">
+      <requiredInput href="#InputData_1ym89yk" />
+    </informationRequirement>
+    <informationRequirement id="InformationRequirement_0wgd6dd">
+      <requiredInput href="#InputData_0nv9446" />
+    </informationRequirement>
+    <informationRequirement id="InformationRequirement_1renrtn">
+      <requiredInput href="#InputData_13g9gxq" />
+    </informationRequirement>
+    <informationRequirement id="InformationRequirement_1cbkoh0">
+      <requiredInput href="#InputData_1vo3ksw" />
+    </informationRequirement>
+    <informationRequirement id="InformationRequirement_0qrr53r">
+      <requiredInput href="#InputData_12bqy3o" />
+    </informationRequirement>
+    <informationRequirement id="InformationRequirement_0bdql7l">
+      <requiredInput href="#InputData_0pe81lb" />
+    </informationRequirement>
+    <informationRequirement id="InformationRequirement_1j5w6oi">
+      <requiredInput href="#InputData_1jsebd2" />
+    </informationRequirement>
+    <informationRequirement id="InformationRequirement_1mdqs7j">
+      <requiredInput href="#InputData_0yq3wfr" />
+    </informationRequirement>
+    <informationRequirement id="InformationRequirement_0abj4ki">
+      <requiredInput href="#InputData_0ka95h1" />
+    </informationRequirement>
+    <decisionTable id="DecisionTable_1owkea5" hitPolicy="FIRST" biodi:annotationsWidth="400">
+      <input id="InputClause_1d697g2" label="RutOrigen" camunda:inputVariable="rutOrigen">
+        <inputExpression id="LiteralExpression_191rik6" typeRef="string">
+          <text></text>
+        </inputExpression>
+      </input>
+      <output id="Output_1" label="Accion" name="Accion" typeRef="string">
+        <outputValues id="UnaryTests_0ivpqrk">
+          <text></text>
+        </outputValues>
+      </output>
+      <output id="OutputClause_08aubok" label="Es Alerta" name="EsAlerta" typeRef="boolean" />
+      <output id="OutputClause_019rdm2" label="Regla" name="Regla" typeRef="string" biodi:width="385">
+        <outputValues id="UnaryTests_0jojwz2">
+          <text></text>
+        </outputValues>
+      </output>
+      <rule id="DecisionRule_1t69vxd">
+        <inputEntry id="UnaryTests_0wx8wgp">
+          <text>not(rutDestino)</text>
+        </inputEntry>
+        <outputEntry id="LiteralExpression_0wcu9r7">
+          <text>"DECLINE"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_05hwawd">
+          <text>false</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_1ex9qqr">
+          <text>"MI PRIMERA REGLA"</text>
+        </outputEntry>
+      </rule>
+    </decisionTable>
+  </decision>
+  <dmndi:DMNDI>
+    <dmndi:DMNDiagram>
+      <dmndi:DMNShape id="DMNShape_1bnq250" dmnElementRef="InputData_0ka95h1">
+        <dc:Bounds height="45" width="125" x="550" y="67" />
+      </dmndi:DMNShape>
+      <dmndi:DMNEdge id="DMNEdge_1w5o42w" dmnElementRef="InformationRequirement_0abj4ki">
+        <di:waypoint x="613" y="112" />
+        <di:waypoint x="660" y="300" />
+        <di:waypoint x="660" y="320" />
+      </dmndi:DMNEdge>
+      <dmndi:DMNShape id="DMNShape_1plm6zg" dmnElementRef="InputData_0yq3wfr">
+        <dc:Bounds height="45" width="125" x="160" y="357" />
+      </dmndi:DMNShape>
+      <dmndi:DMNEdge id="DMNEdge_1uumfvf" dmnElementRef="InformationRequirement_1mdqs7j">
+        <di:waypoint x="285" y="380" />
+        <di:waypoint x="560" y="373" />
+        <di:waypoint x="580" y="373" />
+      </dmndi:DMNEdge>
+      <dmndi:DMNShape id="DMNShape_0t17u88" dmnElementRef="InputData_1jsebd2">
+        <dc:Bounds height="45" width="125" x="680" y="66" />
+      </dmndi:DMNShape>
+      <dmndi:DMNEdge id="DMNEdge_1476ro5" dmnElementRef="InformationRequirement_1j5w6oi">
+        <di:waypoint x="743" y="111" />
+        <di:waypoint x="680" y="300" />
+        <di:waypoint x="680" y="320" />
+      </dmndi:DMNEdge>
+      <dmndi:DMNShape id="DMNShape_1vf82k4" dmnElementRef="InputData_0pe81lb">
+        <dc:Bounds height="45" width="125" x="420" y="67" />
+      </dmndi:DMNShape>
+      <dmndi:DMNEdge id="DMNEdge_12iile9" dmnElementRef="InformationRequirement_0bdql7l">
+        <di:waypoint x="483" y="112" />
+        <di:waypoint x="640" y="300" />
+        <di:waypoint x="640" y="320" />
+      </dmndi:DMNEdge>
+      <dmndi:DMNShape id="DMNShape_1gmuifu" dmnElementRef="InputData_12bqy3o">
+        <dc:Bounds height="45" width="125" x="291" y="68" />
+      </dmndi:DMNShape>
+      <dmndi:DMNEdge id="DMNEdge_11qdkil" dmnElementRef="InformationRequirement_0qrr53r">
+        <di:waypoint x="354" y="113" />
+        <di:waypoint x="620" y="300" />
+        <di:waypoint x="620" y="320" />
+      </dmndi:DMNEdge>
+      <dmndi:DMNShape id="DMNShape_1o37xd2" dmnElementRef="InputData_1vo3ksw">
+        <dc:Bounds height="45" width="125" x="160" y="67" />
+      </dmndi:DMNShape>
+      <dmndi:DMNEdge id="DMNEdge_0ydatia" dmnElementRef="InformationRequirement_1cbkoh0">
+        <di:waypoint x="223" y="112" />
+        <di:waypoint x="600" y="300" />
+        <di:waypoint x="600" y="320" />
+      </dmndi:DMNEdge>
+      <dmndi:DMNShape id="DMNShape_18vsfxz" dmnElementRef="InputData_13g9gxq">
+        <dc:Bounds height="45" width="125" x="810" y="67" />
+      </dmndi:DMNShape>
+      <dmndi:DMNEdge id="DMNEdge_0txqsbz" dmnElementRef="InformationRequirement_1renrtn">
+        <di:waypoint x="873" y="112" />
+        <di:waypoint x="700" y="300" />
+        <di:waypoint x="700" y="320" />
+      </dmndi:DMNEdge>
+      <dmndi:DMNShape id="DMNShape_0hys4en" dmnElementRef="InputData_0nv9446">
+        <dc:Bounds height="45" width="125" x="160" y="307" />
+      </dmndi:DMNShape>
+      <dmndi:DMNEdge id="DMNEdge_02w1lc7" dmnElementRef="InformationRequirement_0wgd6dd">
+        <di:waypoint x="285" y="330" />
+        <di:waypoint x="560" y="347" />
+        <di:waypoint x="580" y="347" />
+      </dmndi:DMNEdge>
+      <dmndi:DMNShape id="DMNShape_12hewr8" dmnElementRef="InputData_1ym89yk">
+        <dc:Bounds height="45" width="125" x="940" y="67" />
+      </dmndi:DMNShape>
+      <dmndi:DMNEdge id="DMNEdge_0f0x3wj" dmnElementRef="InformationRequirement_14vksrx">
+        <di:waypoint x="1003" y="112" />
+        <di:waypoint x="720" y="300" />
+        <di:waypoint x="720" y="320" />
+      </dmndi:DMNEdge>
+      <dmndi:DMNShape id="DMNShape_0z0y0w5" dmnElementRef="InputData_0mrvtlt">
+        <dc:Bounds height="45" width="125" x="1071" y="68" />
+      </dmndi:DMNShape>
+      <dmndi:DMNEdge id="DMNEdge_088guqa" dmnElementRef="InformationRequirement_00f37fr">
+        <di:waypoint x="1134" y="113" />
+        <di:waypoint x="740" y="300" />
+        <di:waypoint x="740" y="320" />
+      </dmndi:DMNEdge>
+      <dmndi:DMNShape id="DMNShape_09kp1zs" dmnElementRef="InputData_1yp1juo">
+        <dc:Bounds height="45" width="125" x="1071" y="382" />
+      </dmndi:DMNShape>
+      <dmndi:DMNShape id="DMNShape_1hndhk8" dmnElementRef="InputData_0qm7qua">
+        <dc:Bounds height="45" width="125" x="1071" y="276" />
+      </dmndi:DMNShape>
+      <dmndi:DMNEdge id="DMNEdge_17hcquu" dmnElementRef="InformationRequirement_0l4amav">
+        <di:waypoint x="1071" y="299" />
+        <di:waypoint x="780" y="340" />
+        <di:waypoint x="760" y="340" />
+      </dmndi:DMNEdge>
+      <dmndi:DMNEdge id="DMNEdge_0l5mee6" dmnElementRef="InformationRequirement_0g06c0g">
+        <di:waypoint x="1071" y="405" />
+        <di:waypoint x="780" y="380" />
+        <di:waypoint x="760" y="380" />
+      </dmndi:DMNEdge>
+      <dmndi:DMNShape id="DMNShape_1fymms8" dmnElementRef="InputData_0r4vjfh">
+        <dc:Bounds height="45" width="125" x="1071" y="327" />
+      </dmndi:DMNShape>
+      <dmndi:DMNShape id="DMNShape_00ckinw" dmnElementRef="InputData_1axmdf4">
+        <dc:Bounds height="45" width="125" x="160" y="587" />
+      </dmndi:DMNShape>
+      <dmndi:DMNShape id="DMNShape_105omoe" dmnElementRef="InputData_04gndjx">
+        <dc:Bounds height="45" width="125" x="317" y="587" />
+      </dmndi:DMNShape>
+      <dmndi:DMNShape id="DMNShape_1wixza7" dmnElementRef="InputData_1j2r8z7">
+        <dc:Bounds height="45" width="125" x="467" y="586" />
+      </dmndi:DMNShape>
+      <dmndi:DMNShape id="DMNShape_162ljfy" dmnElementRef="InputData_0bv9aiv">
+        <dc:Bounds height="45" width="125" x="1071" y="587" />
+      </dmndi:DMNShape>
+      <dmndi:DMNShape id="DMNShape_14bhet7" dmnElementRef="InputData_1ohpljn">
+        <dc:Bounds height="45" width="125" x="907" y="587" />
+      </dmndi:DMNShape>
+      <dmndi:DMNShape id="DMNShape_1wpqnaz" dmnElementRef="InputData_0scqorr">
+        <dc:Bounds height="45" width="125" x="757" y="587" />
+      </dmndi:DMNShape>
+      <dmndi:DMNShape id="DMNShape_01sl0h9" dmnElementRef="InputData_0a2111i">
+        <dc:Bounds height="45" width="125" x="607" y="587" />
+      </dmndi:DMNShape>
+      <dmndi:DMNEdge id="DMNEdge_0qlju4f" dmnElementRef="InformationRequirement_0wwio4k">
+        <di:waypoint x="1071" y="350" />
+        <di:waypoint x="780" y="360" />
+        <di:waypoint x="760" y="360" />
+      </dmndi:DMNEdge>
+      <dmndi:DMNEdge id="DMNEdge_107yo5n" dmnElementRef="InformationRequirement_0zbewgc">
+        <di:waypoint x="223" y="587" />
+        <di:waypoint x="603" y="420" />
+        <di:waypoint x="603" y="400" />
+      </dmndi:DMNEdge>
+      <dmndi:DMNEdge id="DMNEdge_1ls1nji" dmnElementRef="InformationRequirement_1wy2y0f">
+        <di:waypoint x="380" y="587" />
+        <di:waypoint x="625" y="420" />
+        <di:waypoint x="625" y="400" />
+      </dmndi:DMNEdge>
+      <dmndi:DMNEdge id="DMNEdge_0wjadbd" dmnElementRef="InformationRequirement_1cmq493">
+        <di:waypoint x="530" y="586" />
+        <di:waypoint x="648" y="420" />
+        <di:waypoint x="648" y="400" />
+      </dmndi:DMNEdge>
+      <dmndi:DMNEdge id="DMNEdge_1p8xxrv" dmnElementRef="InformationRequirement_147673c">
+        <di:waypoint x="670" y="587" />
+        <di:waypoint x="670" y="420" />
+        <di:waypoint x="670" y="400" />
+      </dmndi:DMNEdge>
+      <dmndi:DMNEdge id="DMNEdge_0g3twr3" dmnElementRef="InformationRequirement_18sfmja">
+        <di:waypoint x="820" y="587" />
+        <di:waypoint x="693" y="420" />
+        <di:waypoint x="693" y="400" />
+      </dmndi:DMNEdge>
+      <dmndi:DMNEdge id="DMNEdge_19s9fta" dmnElementRef="InformationRequirement_0j8wp5y">
+        <di:waypoint x="970" y="587" />
+        <di:waypoint x="715" y="420" />
+        <di:waypoint x="715" y="400" />
+      </dmndi:DMNEdge>
+      <dmndi:DMNEdge id="DMNEdge_1uy4exa" dmnElementRef="InformationRequirement_1mtbro6">
+        <di:waypoint x="1134" y="587" />
+        <di:waypoint x="738" y="420" />
+        <di:waypoint x="738" y="400" />
+      </dmndi:DMNEdge>
+      <dmndi:DMNShape dmnElementRef="DMN-PN-FTO-BETA">
+        <dc:Bounds height="80" width="180" x="580" y="320" />
+      </dmndi:DMNShape>
+    </dmndi:DMNDiagram>
+  </dmndi:DMNDI>
+</definitions>
